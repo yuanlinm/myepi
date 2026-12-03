@@ -4,7 +4,7 @@
 #'
 #' @param dat A data frame to be checked for missing values.
 #' @param group_var (可选) 分组变量名（字符串），如指定则按该变量分组统计缺失；分组变量本身的缺失作为单独一组（Group 为 NA）。
-#' @return 不可见地返回数据框：变量、（分组）、类型、样本量 N、缺失数、缺失率（%，原始精度），仅含存在缺失的变量，按整体缺失率降序。
+#' @return 在控制台打印并不可见地返回数据框：变量、（分组）、类型、样本量 N、缺失数、缺失率（%，原始精度），仅含存在缺失的变量，按整体缺失率降序。
 #'   无缺失时返回 0 行数据框并给出 message。
 #'
 #' @export
@@ -51,6 +51,7 @@ count_na <- function(dat, group_var = NULL) {
     res$MissingRate <- 100 * res$Missing / res$N
   }
   rownames(res) <- NULL
+  print(res)
   invisible(res)
 }
 

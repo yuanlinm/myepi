@@ -45,7 +45,7 @@ library(myepi)
 ### count_na：缺失概览
 
 ```r
-count_na(df)                         # 各变量缺失数与缺失率，按缺失率降序
+count_na(df)                         # 直接打印各变量缺失数与缺失率，按缺失率降序；仍可赋值保存结果
 count_na(df, group_var = "center")   # 按组统计
 ```
 

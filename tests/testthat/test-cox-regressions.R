@@ -162,7 +162,8 @@ test_that("count_na handles missing values in the grouping variable (V10)", {
 
 test_that("count_na reports overall missingness in decreasing order", {
   d <- make_lung()
-  res <- count_na(d)
+  output <- capture.output(res <- count_na(d))
+  expect_true(any(grepl("Variable", output, fixed = TRUE)))
   expect_equal(res$Missing, sort(colSums(is.na(d))[colSums(is.na(d)) > 0], decreasing = TRUE), ignore_attr = TRUE)
   expect_message(none <- count_na(d[c("time", "sex")]))
   expect_equal(nrow(none), 0L)
